@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <title>Summer Project Report: Semantic 3D Scene Graphs</title>
+  <!-- Replace with actual CSS links from the template you are using (e.g., Bulma) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+</head>
+
+<body>
+
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title">Summer Project Report 2026
+            </h1>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">
+                <strong>Mitaigar Mohammad Shabaj</strong><sup>1</sup>,
+              </span>
+              <span class="author-block">
+                Soumo Roy<sup>1</sup>,
+              </span>
+              <span class="author-block">
+                Sourav Garg<sup>1</sup>
+              </span>
+            </div>
+
+            <div class="is-size-6 publication-authors">
+              <span class="author-block"><sup>1</sup>Robotics Research Center, IIIT Hyderabad, India</span>
+            </div>
+
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <!-- PDF Download Link Placeholder -->
+                <span class="link-block">
+                  <a href="static/[PLACEHOLDER_YOUR_REPORT].pdf" class="external-link button is-normal">
+                    <span>Download PDF Report</span>
+                  </a>
+                </span>
+                <!-- Code Link -->
+                <span class="link-block">
+                  <a href="[PLACEHOLDER: Your GitHub Repo Link]" class="external-link button is-normal">
+                    <span>Source Code</span>
+                  </a>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Project Abstract -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Abstract & Overview</h2>
+          <div class="content has-text-justified">
+            <p>
+              This summer project focused on establishing a robust pipeline for 3D semantic scene graph construction to
+              enable LLM/VLM-based spatial reasoning. The initial phases involved deploying 2D vision foundation models,
+              specifically <strong>RAM++</strong>, <strong>GroundingDino</strong>, and <strong>SAM</strong>, to achieve
+              high-fidelity open-vocabulary instance segmentation.
+              <br><br>
+              Above method is used on GraspClutter6D dataset to identify objects in the scene and create a semantic map
+              of the scene. By contionuition of the above results we have done 3D reconstruction of the objects using
+              <strong>Open3D</strong>
+              <br><br>
+              This Summer Project also involves evaluating SegMASt3R on the above GraspClutter6D dataset to get multi-view
+              segmentation of the environment.
+              <br><br>
+              A significant portion of the project addressed the architectural complexities of projecting these 2D
+              semantic masks into 3D environments using <strong>ConceptGraphs</strong>. While evaluating the pipeline on
+              the <strong>GraspClutter6D</strong> dataset, significant multi-camera registration challenges were
+              encountered. Raw RGB-D fusion resulted in severe spatial ghosting due to intrinsic focal length variations
+              across the rig and micro-calibration errors in the extrinsic matrices.
+              <br><br>
+              To isolate mapping capabilities and ensure a controlled evaluation environment, the project pipeline was
+              transitioned to the <strong>Replica</strong> dataset. Current efforts focus on utilizing the
+              <strong>SegMaster</strong> architecture to reproduce established baselines on <strong>replica</strong> and to 
+              compare the results with the <strong>GraspClutter6D</strong> dataset.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline & Progress -->
+  <section class="section has-background-light">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 section-title">Project Progress (Last 2-3 Months)</h2>
+      <div class="content">
+        <ul>
+          <li><strong>Task 1: Environment & 2D Perception:</strong>
+            <ul>
+              <li>Set up the Pixi environment and integrated the ConceptGraphs codebase.</li>
+              <li>Successfully deployed RAM++ for high-recall open-vocabulary tagging.</li>
+              <li>Integrated GroundingDINO for bounding box localization.
+              </li>
+              <li>Incorporated Segment Anything Model (SAM) to generate pixel-perfect masks, abandoning rigid 2D
+                bounding boxes for better downstream 3D clustering.</li>
+              <li>Successfully ran the above integrated architecture on GraspClutter6Dli>
+            </ul>
+          </li>
+          <li><strong>Task 2: 3D Fusion & ConceptGraphs:</strong>
+            <ul>
+              <li>Identified the 4-camera rig switching in GraspClutter6D. Built a synchronized proxy dataset to isolate
+                stable wide-angle frames and lock correct camera intrinsics, resolving spatial "ghosting" artifacts.
+              </li>
+              <li>Due to transformation issues that occured during the 3D fusion, we decided to shift to Replica dataset.
+              </li>
+              <li>After realising the script issue for reconstruction of environment for replica and graspclutter6d,
+                decided to change the script to fit for GraspClutter6D.</li>
+            </ul>
+          </li>
+
+          <li><strong>Task 3: Strategic Shift & SegMaster Integration:</strong>
+            <ul>
+              <li>Based on feedback from Sourav Sir and Soumo Sir about the issue of forcing part-based mapping on the
+                GraspClutter6D dataset, it was decided to shift focus to Segmaster baselines on Replica dataset</li>
+              <li>The main focus of the project then shifted to reproduce the Segmaster architecture on Replica dataset
+                to ensure a stable foundation.
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Qualitative Results -->
+  <section class="section has-background-light">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 section-title">Qualitative Results</h2>
+
+      <!-- Phase 1 -->
+      <div class="box mb-5">
+        <h3 class="title is-4">Task 1: Open Vocabulary 2D Perception</h3>
+        <p class="mb-4">Visualizing the high-recall extraction process on dense tabletop clutter. The system takes RAM++
+          open-vocabulary tags to generate GroundingDINO bounding boxes, which are then refined into SAM pixel-perfect
+          masks.</p>
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-half">
+            <figure class="image is-inline-block">
+              <img src="static/images/graspclutter_image0.png" alt="GroundingDINO Bounding Boxes">
+              <figcaption class="mt-2 is-italic">1. Original GraspClutter6D Image0</figcaption>
+            </figure>
+          </div>
+          <div class="column is-half">
+            <figure class="image is-inline-block">
+              <img src="static/images/graspclutter_image0_masks_combined.png" alt="SAM Pixel-Perfect Masks">
+              <figcaption class="mt-2 is-italic">2. Phase 1 Results combining SAM and GroundingDINO and RAM++
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+        <p>
+          <strong>Remarks:</strong> Successfully achieved high-recall open-vocabulary detection. By properly formatting the extracted tags and using SAM, we eliminated bounding box noise and obtained pixel-perfect segmentation masks for overlapping objects in dense clutter.
+        </p>
+      </div>
+      
+      <!-- Phase 2 -->
+      <div class="box mb-5">
+        <h3 class="title is-4">Task 2: 3D Reconstruction of Objects in GraspClutter6D</h3>
+        <p class="mb-4">Transitioning the 2D masks into a 3D environment revealed severe multi-camera registration
+          challenges before reaching a rigid reconstruction.</p>
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-one-third">
+            <figure class="image is-inline-block">
+              <img src="static/images/graspclutter_image0.png" alt="Original Scene">
+              <figcaption class="mt-2 is-italic">1. Original Dataset Frame</figcaption>
+            </figure>
+          </div>
+          <div class="column is-one-third">
+            <figure class="image is-inline-block">
+              <img src="static/images/graspclutter_image0_fusion.png" alt="Raw Fusion (Ghosting)">
+              <figcaption class="mt-2 is-italic">2. Raw Fusion (Rotational Smearing & Ghosting)</figcaption>
+            </figure>
+          </div>
+          <div class="column is-one-third">
+            <figure class="image is-inline-block">
+              <img src="static/images/graspclutter_image0_fusion_refined.png" alt="Final Reconstruction">
+              <figcaption class="mt-2 is-italic">3. Final Synchronized 3D Object Nodes</figcaption>
+            </figure>
+          </div>
+        </div>
+        <p class="mt-4">
+          <strong>Remarks:</strong> Initial 3D projection suffered from depth scale mismatch and 4-camera switching. By constructing a proxy dataset to synchronize a single stable camera and correcting the depth scaling, we successfully fused the masks into rigid, unified 3D object nodes.
+          <br>
+          <strong>Limitations:</strong> Even after doing this the fused object clouds were not rigid enough to be used for 3D fusion.
+          
+        </p>
+      </div>
+
+      <!-- Task 3 -->
+      <div class="box">
+        <h3 class="title is-4">Task 3: Object Segmentaion using SegMaster on GraspClutter6D</h3>
+        <p class="mb-4">The pipeline successfully generates instance segmentation masks using SegMaster.</p>
+        
+        <!-- First Row: Original Images -->
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-half">
+            <figure class="image is-inline-block">
+              <img src="static/images/graspclutter_image0.png" alt="Original Scene 0">
+              <figcaption class="mt-2 is-italic">1. Original Scene</figcaption>
+            </figure>
+          </div>
+          <div class="column is-half">
+            <figure class="image is-inline-block">
+              <img src="static/images/graspclutter_image1.png" alt="Original Scene 1">
+              <figcaption class="mt-2 is-italic">2. Original Scene</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Second Row: Segmented Images -->
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-half">
+            <figure class="image is-inline-block">
+              <img src="static/images/graspclutter_image1_segmaster.png" alt="SegMaster Segmentation 0">
+              <figcaption class="mt-2 is-italic">3. SegMaster Segmentation Results</figcaption>
+            </figure>
+          </div>
+          <div class="column is-half">
+            <figure class="image is-inline-block">
+              <img src="static/images/graspclutter_image0_segmaster.png" alt="SegMaster Segmentation 1">
+              <figcaption class="mt-2 is-italic">4. SegMaster Segmentation Results</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <p class="mt-4">
+          <strong>Remarks:</strong> Evaluated the SegMaster architecture on the GraspClutter6D dataset. The SegMaster baseline demonstrates robust object segment matching capabilities, providing a solid foundation for instance mapping.
+        </p>
+      </div>
+
+      <!-- Task 4 -->
+      <div class="box">
+        <h3 class="title is-4">Task 4: Object Segmentation using SegMaster on Replice</h3>
+        <p class="mb-4">After shifting to the Replica dataset to isolate mapping capabilities, the pipeline successfully
+          generates hierarchical graphs and SegMaster baselines.</p>
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-one-third">
+            <figure class="image is-inline-block">
+              <img src="static/images/[PLACEHOLDER_PHASE3_ORIGINAL].jpg" alt="Replica Original Scene">
+              <figcaption class="mt-2 is-italic">1. Replica Original Scene</figcaption>
+            </figure>
+          </div>
+          <div class="column is-one-third">
+            <figure class="image is-inline-block">
+              <img src="static/images/[PLACEHOLDER_PHASE3_MAPPING].jpg" alt="SegMaster Mapping">
+              <figcaption class="mt-2 is-italic">2. SegMaster Instance Mapping</figcaption>
+            </figure>
+          </div>
+          <div class="column is-one-third">
+            <figure class="image is-inline-block">
+              <img src="static/images/[PLACEHOLDER_PHASE3_FINAL].jpg" alt="Scene Graph">
+              <figcaption class="mt-2 is-italic">3. Final Scene Graph Construction</figcaption>
+            </figure>
+          </div>
+        </div>
+        <p class="mt-4">
+          <strong>Remarks:</strong> Shifting to the Replica dataset eliminated uncontrolled camera rig noise. This controlled environment allowed us to confidently run the SegMaster evaluation scripts and reproduce the baseline instance mapping required for accurate hierarchical scene graph reasoning.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Quantitative Results -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column">
+          <h2 class="title is-3">Quantitative Results</h2>
+        </div>
+      </div>
+      <div class="columns is-centered has-text-centered">
+        <!-- PLACEHOLDER: Insert a table image or actual HTML table here comparing SegMaster baseline metrics -->
+        <img id="QuantitativeResults" src="static/images/[PLACEHOLDER_METRICS_TABLE].png" width="70%"
+          alt="Metrics Table">
+      </div>
+      <div class="columns is-centered has-text-centered">
+        <h2 class="subtitle has-text-centered">
+          Evaluation of SegMaster-based instance mapping on the Replica dataset, demonstrating baseline reproduction of
+          qualitative mapping accuracy.
+        </h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Usage Statement -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">AI Tool Usage Declaration</h2>
+          <div class="content has-text-justified">
+            <p>
+              In accordance with project guidelines, the following AI tools were utilized during this research:
+            </p>
+            <ul>
+              <li><strong>Debugging & Code Generation:</strong> Large Language Models (LLMs) were used heavily to
+                diagnose Open3D transformation errors, parse complex JSON camera calibration files, and generate the
+                boilerplate mathematical scripts for Iterative Closest Point (ICP) registration and point cloud voxel
+                downsampling.</li>
+              <li><strong>Report Formatting:</strong> LLMs assisted in adapting the HTML/CSS template structure for this
+                GitHub Pages report presentation.</li>
+              <li><strong>Core Algorithms:</strong> The core foundation models (SAM, RAM++, GroundingDino) and spatial
+                mapping frameworks (ConceptGraphs, SegMaster) represent the fundamental machine learning architectures
+                deployed and evaluated in this study.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+            <p>
+              This page was built using the Academic Project Page Template, adapted for the IIIT Hyderabad Summer
+              Project submission.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>
